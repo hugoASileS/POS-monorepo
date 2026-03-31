@@ -1,0 +1,64 @@
+{
+  "name": "pos-ferreteria",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "pos",
+  "sourceRoot": "apps/pos-ferreteria/src",
+  "tags": ["scope:app", "vertical:ferreteria", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/pos-ferreteria",
+        "index": "apps/pos-ferreteria/src/index.html",
+        "browser": "apps/pos-ferreteria/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/pos-ferreteria/tsconfig.app.json",
+        "styles": [
+          "apps/pos-ferreteria/src/styles.scss",
+          "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/primeicons/primeicons.css"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "2kb", "maximumError": "4kb" }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/pos-ferreteria/src/environments/environment.ts",
+              "with": "apps/pos-ferreteria/src/environments/environment.prod.ts"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "pos-ferreteria:build:production" },
+        "development": { "buildTarget": "pos-ferreteria:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4203 }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "apps/pos-ferreteria/jest.config.ts" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "lib": ["ES2022", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@pos/config/feature-flags": ["libs/config/feature-flags/src/index.ts"],
+      "@pos/domain/shared": ["libs/domain/shared/src/index.ts"],
+      "@pos/ui/core": ["libs/ui/core/src/index.ts"],
+      "@pos/ui/shared": ["libs/ui/shared/src/index.ts"],
+      "@pos/feature/auth": ["libs/feature/auth/src/index.ts"],
+      "@pos/feature/dashboard": ["libs/feature/dashboard/src/index.ts"],
+      "@pos/feature/ventas": ["libs/feature/ventas/src/index.ts"],
+      "@pos/feature/productos": ["libs/feature/productos/src/index.ts"],
+      "@pos/feature/inventario": ["libs/feature/inventario/src/index.ts"],
+      "@pos/feature/clientes": ["libs/feature/clientes/src/index.ts"],
+      "@pos/feature/reportes": ["libs/feature/reportes/src/index.ts"],
+      "@pos/feature/configuracion": ["libs/feature/configuracion/src/index.ts"],
+      "@pos/vertical/farmacia": ["libs/vertical/farmacia/src/index.ts"],
+      "@pos/vertical/abarrotes": ["libs/vertical/abarrotes/src/index.ts"],
+      "@pos/vertical/ferreteria": ["libs/vertical/ferreteria/src/index.ts"],
+      "@pos/vertical/comida": ["libs/vertical/comida/src/index.ts"],
+      "@pos/vertical/ropa": ["libs/vertical/ropa/src/index.ts"],
+      "@pos/vertical/zapatos": ["libs/vertical/zapatos/src/index.ts"],
+      "@pos/data-access/api": ["libs/data-access/api/src/index.ts"],
+      "@pos/data-access/state": ["libs/data-access/state/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

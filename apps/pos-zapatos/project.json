@@ -1,0 +1,64 @@
+{
+  "name": "pos-zapatos",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "pos",
+  "sourceRoot": "apps/pos-zapatos/src",
+  "tags": ["scope:app", "vertical:zapatos", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/pos-zapatos",
+        "index": "apps/pos-zapatos/src/index.html",
+        "browser": "apps/pos-zapatos/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/pos-zapatos/tsconfig.app.json",
+        "styles": [
+          "apps/pos-zapatos/src/styles.scss",
+          "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/primeicons/primeicons.css"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "2kb", "maximumError": "4kb" }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/pos-zapatos/src/environments/environment.ts",
+              "with": "apps/pos-zapatos/src/environments/environment.prod.ts"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "pos-zapatos:build:production" },
+        "development": { "buildTarget": "pos-zapatos:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4206 }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "apps/pos-zapatos/jest.config.ts" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

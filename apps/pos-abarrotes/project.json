@@ -1,0 +1,64 @@
+{
+  "name": "pos-abarrotes",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "pos",
+  "sourceRoot": "apps/pos-abarrotes/src",
+  "tags": ["scope:app", "vertical:abarrotes", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/pos-abarrotes",
+        "index": "apps/pos-abarrotes/src/index.html",
+        "browser": "apps/pos-abarrotes/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/pos-abarrotes/tsconfig.app.json",
+        "styles": [
+          "apps/pos-abarrotes/src/styles.scss",
+          "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/primeicons/primeicons.css"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "2kb", "maximumError": "4kb" }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/pos-abarrotes/src/environments/environment.ts",
+              "with": "apps/pos-abarrotes/src/environments/environment.prod.ts"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "pos-abarrotes:build:production" },
+        "development": { "buildTarget": "pos-abarrotes:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4202 }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "apps/pos-abarrotes/jest.config.ts" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "config-feature-flags",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/config/feature-flags/src",
+  "projectType": "library",
+  "tags": ["scope:config", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/config/feature-flags",
+        "tsConfig": "libs/config/feature-flags/tsconfig.lib.json",
+        "main": "libs/config/feature-flags/src/index.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "libs/config/feature-flags/jest.config.ts"
+      }
+    }
+  }
+}

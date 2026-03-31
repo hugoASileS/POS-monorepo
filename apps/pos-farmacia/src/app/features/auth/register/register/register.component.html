@@ -1,0 +1,120 @@
+<div class="account-content">
+  <div class="login-wrapper register-wrap bg-img">
+    <div class="login-content authent-content">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="login-userset">
+          <div class="login-logo logo-normal">
+            <img src="assets/img/logo.svg" alt="img">
+          </div>
+          <a [routerLink]="routes.index" class="login-logo logo-white">
+            <img src="assets/img/logo-white.svg" alt="Img">
+          </a>
+          <div class="login-userheading">
+            <h3>Crear cuenta</h3>
+            <h4>Registro de administrador</h4>
+          </div>
+
+          <!-- Error global -->
+          @if (errorMsg()) {
+            <div class="alert alert-danger py-2 mb-3">{{ errorMsg() }}</div>
+          }
+
+          <!-- Nombre -->
+          <div class="mb-3">
+            <label class="form-label">Nombre <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <input type="text" formControlName="nombre" class="form-control border-end-0"
+                     [class.is-invalid]="form.get('nombre')?.invalid && form.get('nombre')?.touched"
+                     placeholder="Tu nombre">
+              <span class="input-group-text border-start-0"><i class="ti ti-user"></i></span>
+            </div>
+            @if (form.get('nombre')?.invalid && form.get('nombre')?.touched) {
+              <div class="text-danger small mt-1">Nombre requerido (mín. 2 caracteres)</div>
+            }
+          </div>
+
+          <!-- Apellido -->
+          <div class="mb-3">
+            <label class="form-label">Apellido <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <input type="text" formControlName="apellido" class="form-control border-end-0"
+                     [class.is-invalid]="form.get('apellido')?.invalid && form.get('apellido')?.touched"
+                     placeholder="Tu apellido">
+              <span class="input-group-text border-start-0"><i class="ti ti-user"></i></span>
+            </div>
+            @if (form.get('apellido')?.invalid && form.get('apellido')?.touched) {
+              <div class="text-danger small mt-1">Apellido requerido</div>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <input type="email" formControlName="email" class="form-control border-end-0"
+                     [class.is-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+                     placeholder="correo@ejemplo.com">
+              <span class="input-group-text border-start-0"><i class="ti ti-mail"></i></span>
+            </div>
+            @if (form.get('email')?.invalid && form.get('email')?.touched) {
+              <div class="text-danger small mt-1">Email válido requerido</div>
+            }
+          </div>
+
+          <!-- Contraseña -->
+          <div class="mb-3">
+            <label class="form-label">Contraseña <span class="text-danger">*</span></label>
+            <div class="pass-group">
+              <input [type]="showPassword()[0] ? 'text' : 'password'" formControlName="password"
+                     class="pass-input form-control"
+                     [class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+                     placeholder="Mínimo 6 caracteres">
+              <span class="ti toggle-password text-gray-9"
+                    [ngClass]="showPassword()[0] ? 'ti-eye' : 'ti-eye-off'"
+                    (click)="togglePassword(0)"></span>
+            </div>
+            @if (form.get('password')?.invalid && form.get('password')?.touched) {
+              <div class="text-danger small mt-1">Mínimo 6 caracteres</div>
+            }
+          </div>
+
+          <!-- Confirmar contraseña -->
+          <div class="mb-3">
+            <label class="form-label">Confirmar contraseña <span class="text-danger">*</span></label>
+            <div class="pass-group">
+              <input [type]="showPassword()[1] ? 'text' : 'password'" formControlName="confirmPwd"
+                     class="pass-input form-control"
+                     [class.is-invalid]="form.hasError('mismatch') && form.get('confirmPwd')?.touched"
+                     placeholder="Repite la contraseña">
+              <span class="ti toggle-password text-gray-9"
+                    [ngClass]="showPassword()[1] ? 'ti-eye' : 'ti-eye-off'"
+                    (click)="togglePassword(1)"></span>
+            </div>
+            @if (form.hasError('mismatch') && form.get('confirmPwd')?.touched) {
+              <div class="text-danger small mt-1">Las contraseñas no coinciden</div>
+            }
+          </div>
+
+          <!-- Submit -->
+          <div class="form-login">
+            <button type="submit" class="btn btn-login" [disabled]="loading()">
+              @if (loading()) {
+                <span class="spinner-border spinner-border-sm me-2"></span>Registrando...
+              } @else {
+                Crear cuenta
+              }
+            </button>
+          </div>
+
+          <div class="signinform">
+            <h4>¿Ya tienes cuenta? <a [routerLink]="routes.signIn" class="hover-a">Iniciar sesión</a></h4>
+          </div>
+
+          <div class="my-4 d-flex justify-content-center align-items-center copyright-text">
+            <p>Copyright &copy; 2025 POS Farmacia</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

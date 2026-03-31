@@ -1,0 +1,21 @@
+{
+  "app": "npx ts-node -P tsconfig.json --prefer-ts-exts bin/infra.ts",
+  "watch": {
+    "include": ["**"],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "**/*.js",
+      "tsconfig.json",
+      "node_modules",
+      "test"
+    ]
+  },
+  "context": {
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:enablePartitionLiterals": true,
+    "instanceType": "t3.medium",
+    "dbInstanceClass": "db.t3.medium"
+  }
+}

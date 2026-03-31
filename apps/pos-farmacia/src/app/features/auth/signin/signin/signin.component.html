@@ -1,0 +1,78 @@
+<div class="account-content">
+    <div class="login-wrapper bg-img">
+        <div class="login-content authent-content">
+            <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                <div class="login-userset">
+                    <div class="login-logo logo-normal">
+                       <img src="assets/img/logo.png" alt="img">
+                   </div>
+                   <a [routerLink]="routes.adminDashboard" class="login-logo logo-white">
+                       <img src="assets/img/logo-white.png" alt="">
+                   </a>
+                   <div class="login-userheading">
+                       <h3>Sign In</h3>
+                       <h4>Accede al panel usando tu correo y contraseña.</h4>
+                   </div>
+
+                   @if (errorMsg()) {
+                     <div class="alert alert-danger py-2">{{ errorMsg() }}</div>
+                   }
+
+                   <div class="mb-3">
+                       <label class="form-label">Email<span class="text-danger">*</span></label>
+                       <div class="input-group">
+                           <input type="email" formControlName="email" class="form-control border-end-0"
+                                  [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched">
+                           <span class="input-group-text border-start-0">
+                               <i class="ti ti-mail"></i>
+                           </span>
+                       </div>
+                       @if (form.controls.email.invalid && form.controls.email.touched) {
+                         <div class="text-danger small mt-1">Ingresa un email válido.</div>
+                       }
+                   </div>
+
+                   <div class="mb-3">
+                       <label class="form-label">Contraseña<span class="text-danger">*</span></label>
+                       <div class="pass-group">
+                           <input [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+                                  class="pass-input form-control"
+                                  [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched">
+                           <span class="ti toggle-password text-gray-9"
+                                 [ngClass]="showPassword() ? 'ti-eye' : 'ti-eye-off'"
+                                 (click)="togglePassword()"></span>
+                       </div>
+                       @if (form.controls.password.invalid && form.controls.password.touched) {
+                         <div class="text-danger small mt-1">La contraseña es requerida.</div>
+                       }
+                   </div>
+
+                   <div class="form-login authentication-check">
+                       <div class="row">
+                           <div class="col-12 d-flex align-items-center justify-content-end">
+                               <div class="text-end">
+                                   <a class="text-orange fs-16 fw-medium" [routerLink]="routes.forgotPassword">¿Olvidaste tu contraseña?</a>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+
+                   <div class="form-login">
+                       <button type="submit" class="btn btn-login" [disabled]="loading()">
+                         @if (loading()) { <span class="spinner-border spinner-border-sm me-2"></span> }
+                         Sign In
+                       </button>
+                   </div>
+
+                   <div class="signinform">
+                       <h4>¿Nuevo aquí?<a [routerLink]="routes.register" class="hover-a"> Crear cuenta</a></h4>
+                   </div>
+
+                   <div class="my-4 d-flex justify-content-center align-items-center copyright-text">
+                       <p>Copyright © 2025 DreamsPOS</p>
+                   </div>
+               </div>
+            </form>
+        </div>
+    </div>
+</div>

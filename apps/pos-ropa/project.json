@@ -1,0 +1,64 @@
+{
+  "name": "pos-ropa",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "pos",
+  "sourceRoot": "apps/pos-ropa/src",
+  "tags": ["scope:app", "vertical:ropa", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/pos-ropa",
+        "index": "apps/pos-ropa/src/index.html",
+        "browser": "apps/pos-ropa/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/pos-ropa/tsconfig.app.json",
+        "styles": [
+          "apps/pos-ropa/src/styles.scss",
+          "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/primeicons/primeicons.css"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "2kb", "maximumError": "4kb" }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/pos-ropa/src/environments/environment.ts",
+              "with": "apps/pos-ropa/src/environments/environment.prod.ts"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "pos-ropa:build:production" },
+        "development": { "buildTarget": "pos-ropa:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4205 }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "apps/pos-ropa/jest.config.ts" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

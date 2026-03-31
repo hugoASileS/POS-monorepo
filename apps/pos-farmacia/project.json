@@ -1,0 +1,92 @@
+{
+  "name": "pos-farmacia",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "pos",
+  "sourceRoot": "apps/pos-farmacia/src",
+  "tags": ["scope:app", "vertical:farmacia", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/pos-farmacia",
+        "index": "apps/pos-farmacia/src/index.html",
+        "browser": "apps/pos-farmacia/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/pos-farmacia/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/pos-farmacia/src/assets/",
+            "output": "assets/"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/pos-farmacia/public/assets/img/",
+            "output": "public/assets/img/"
+          }
+        ],
+        "styles": [
+          "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/primeicons/primeicons.css",
+          "apps/pos-farmacia/src/assets/css/animate.css",
+          "apps/pos-farmacia/src/assets/icons/tabler-icons/tabler-icons.css",
+          "apps/pos-farmacia/src/assets/icons/feather/css/iconfont.css",
+          "apps/pos-farmacia/src/assets/icons/ionic/ionicons.css",
+          "apps/pos-farmacia/src/assets/icons/material/materialdesignicons.css",
+          "apps/pos-farmacia/src/assets/icons/pe7/pe-icon-7.css",
+          "apps/pos-farmacia/src/assets/icons/themify/themify.css",
+          "apps/pos-farmacia/src/assets/icons/typicons/typicons.css",
+          "apps/pos-farmacia/src/assets/icons/weather/weathericons.css",
+          "apps/pos-farmacia/src/assets/icons/flags/flags.css",
+          "apps/pos-farmacia/src/assets/icons/simpleline/simple-line-icons.css",
+          "apps/pos-farmacia/src/assets/icons/bootstrap/bootstrap-icons.min.css",
+          "apps/pos-farmacia/src/assets/icons/remix/fonts/remixicon.css",
+          "apps/pos-farmacia/src/assets/icons/boxicons/css/boxicons.min.css",
+          "apps/pos-farmacia/src/styles.scss"
+        ],
+        "scripts": [
+          "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "2kb", "maximumError": "4kb" }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/pos-farmacia/src/environments/environment.ts",
+              "with": "apps/pos-farmacia/src/environments/environment.prod.ts"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "pos-farmacia:build:production" },
+        "development": { "buildTarget": "pos-farmacia:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4201 }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "apps/pos-farmacia/jest.config.ts" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

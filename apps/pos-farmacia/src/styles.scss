@@ -1,0 +1,44 @@
+// ============================================================
+// POS Farmacia - Estilos globales
+// Importa los estilos base del template y aplica el tema
+// ============================================================
+
+// Variables de la vertical (se sobreescriben desde app.component)
+:root {
+  --primary: #2e7d32;
+  --secondary: #81c784;
+  --primary-rgb: 46, 125, 50;
+}
+
+// Template base
+@import 'assets/scss/main';
+
+// Sobrescrituras del tema Farmacia
+.sidebar {
+  background: var(--primary) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+// Estilos específicos de Farmacia
+.caducidad-proxima {
+  background-color: #fff3e0;
+  border-left: 4px solid #ff9800;
+}
+
+.caducidad-vencida {
+  background-color: #ffebee;
+  border-left: 4px solid #f44336;
+}
+
+.lote-badge {
+  font-family: monospace;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}

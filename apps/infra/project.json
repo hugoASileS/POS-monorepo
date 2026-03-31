@@ -1,0 +1,30 @@
+{
+  "name": "infra",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/infra",
+  "tags": ["scope:infra", "type:app"],
+  "targets": {
+    "synth": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/infra && npx cdk synth",
+        "cwd": "."
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/infra && npx cdk deploy --all",
+        "cwd": "."
+      }
+    },
+    "destroy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/infra && npx cdk destroy --all",
+        "cwd": "."
+      }
+    }
+  }
+}
